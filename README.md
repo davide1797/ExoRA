@@ -29,7 +29,7 @@ A static [evaluation](evaluation) has been assessed by evaluating the following 
 ## Content
 
 The repository comprises the following resources:
-- functional requirements expressed by experts and translated into the form of [competency questions](ontology/competency_questions.csv),
+- functional requirements expressed by experts and translated into the form of [competency questions](evaluations/competency_questions.csv),
 - [schemas](ontology/schemas) of the ontology expressed with [Diagrams.net](https://www.drawio.com/),
 - [source](ontology/exora.rdf) of the ontology (available in RDF and TTL),
 - [evaluation](evaluation/) results,
