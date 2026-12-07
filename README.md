@@ -19,7 +19,7 @@ ontologies, so that predictions remain explainable and traceable.
 ## Evaluation
 
 A static [evaluation](evaluation) has been assessed by evaluating the following aspects:
-- [answers](ontology/competency_questions.csv) to the competency questions,
+- [answers](evaluations/competency_questions.csv) to the competency questions,
 - the correct information distribution measured by [OntoMetrics](https://ontometrics.informatik.uni-rostock.de/ontologymetrics/),
 - the avoidance of conceptual pitfalls measured by [OOPS](https://oops.linkeddata.es/),
 - the respect of the FAIR principles measured by [FOOPS](https://foops.linkeddata.es/FAIR_validator.html),
