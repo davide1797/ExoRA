@@ -1,5 +1,5 @@
 CQ;SPARQL
-"Which participants belong to a given risk group, and what is their current follow-up status?" ;"SELECT ?participant ?group ?status
+"Which participants belong to a given risk group, and what is their current follow-up status? ";"SELECT ?participant ?group ?status
 WHERE {
     ?participant a exora:Human ;
         exora:hasParticipationRecord ?record .
@@ -9,7 +9,7 @@ WHERE {
 
     ?group a exora:HighRiskGroup .
 }"
-"Which scheduled visits has a participant completed, and on which dates?" ;"SELECT ?visit ?visitCode ?date
+"Which scheduled visits has a participant completed, and on which dates? ";"SELECT ?visit ?visitCode ?date
 WHERE {
     ?visit a exora:ScheduledVisit ;
         exora:assessesParticipant ?participant ;
