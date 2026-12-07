@@ -1,20 +1,258 @@
-Which participants belong to a given risk group, and what is their current follow-up status? 
-Which scheduled visits has a participant completed or missed, and on which dates? 
-Which participants progressed to clinical arthritis or to RA, at which visit, and how long after enrolment? 
-Which participants met the CSA definition at inclusion, and which joints were painful? 
-Which ultrasound features (synovitis, tenosynovitis, erosion) were observed, at which site and visit? 
-Which adverse events occurred during the study, with which severity, and which report documents them? 
-What was a participant's ACPA status and value at each visit? 
-For a given result, from which sample, specimen collection and assay does it come? 
-Which microbial taxa exceed a given relative abundance in the stool samples of participants who later progressed to RA? 
-Which exposures (stressor, route, medium, intensity) did a participant have before symptom onset? 
-Which participants were exposed to silica or tobacco above a given intensity, and was the value measured or estimated? 
-Where did a participant live or work over a given period, and which IRIS area does it correspond to? 
-Which medications was a participant taking at a given visit, with which dose and frequency? 
-How do a participant's scores on a psychological instrument (e.g.\ HADS anxiety) evolve over follow-up, and with which instrument and scoring rule version? 
-Which life events (e.g.\ bereavement) occurred before the first symptoms? 
-Which qualitative research materials exist for a participant, and in which language? 
-Which factors are known to increase the risk of RA, and which of them does a given participant present? 
-At inclusion, how do biomarkers, exposures and psychological scores differ between participants who progressed and those who did not? 
-From which data source and source variable does a given value come, and which code marks missing data? 
-Which planned biological tests were not performed for a participant at a given visit? 
+CQ;SPARQL
+Which participants belong to a given risk group, and what is their current follow-up status? ;"SELECT ?participant ?group ?status
+WHERE {
+    ?participant a exora:Human ;
+        exora:hasParticipationRecord ?record .
+
+    ?record exora:assignedToGroup ?group ;
+        exora:followUpStatusCode ?status .
+
+    ?group a exora:HighRiskGroup .
+}"
+Which scheduled visits has a participant completed, and on which dates? ;"SELECT ?visit ?visitCode ?date
+WHERE {
+    ?visit a exora:ScheduledVisit ;
+        exora:assessesParticipant ?participant ;
+        exora:scheduledDate ?date ;
+        exora:visitCode ?visitCode .
+}"
+Which participants progressed to clinical arthritis or to RA, at what event, and how long after enrolment? ;"SELECT ?participant ?event ?eventDate
+       ?enrollmentDate
+       ((?eventDate - ?enrollmentDate) AS ?timeToProgression)
+WHERE {
+    ?event a ?eventType ;
+        exora:eventAffectsParticipant ?participant ;
+        exora:eventDate ?eventDate .
+
+    VALUES ?eventType {
+        exora:ProgressionToArthritis
+        exora:ProgressionToRA
+    }
+
+    ?participant exora:hasParticipationRecord ?record .
+    ?record exora:enrollmentDate ?enrollmentDate .
+}"
+Which participants met the CSA definition at inclusion, and which joints were painful? ;"SELECT ?participant ?csa ?jointPain ?site
+WHERE {
+    ?assessment a exora:CSAAssessment ;
+        exora:assessesParticipant ?participant ;
+        exora:assessesCharacteristic ?csa .
+
+    ?csa a exora:ClinicallySuspectArthralgia ;
+        exora:hasManifestation ?jointPain .
+
+    ?jointPain a exora:JointPain ;
+        exora:locatedAtAnatomicalSite ?site .
+}"
+Which ultrasound features (synovitis, tenosynovitis, erosion) were observed, at which site and visit? ;"SELECT ?participant ?report ?feature
+       ?site ?procedure
+WHERE {
+    ?report a exora:UltrasoundImagingReport ;
+        exora:reportOfImagingProcedure ?procedure ;
+        obo:BFO_0000051 ?finding .
+
+    ?finding a exora:ImagingFinding ;
+        exora:hasObservedImagingFeature ?feature ;
+        exora:observedDuringProcedure ?procedure .
+
+    ?feature exora:locatedAtAnatomicalSite ?site .
+
+    ?procedure exora:assessesParticipant ?participant .
+}"
+Which adverse events occurred during the study, with which severity, and which report documents them? ;"SELECT ?participant ?event ?date
+       ?severity ?report
+WHERE {
+    ?event a exora:AdverseEvent ;
+        exora:eventAffectsParticipant ?participant ;
+        exora:eventDuringStudy ?study ;
+        exora:eventDate ?date .
+
+    ?report a exora:AdverseEventReport ;
+        exora:documentsAdverseEvent ?event ;
+        exora:eventSeverityCode ?severity .
+}"
+What was a participant's ACPA status? ;"SELECT ?participant ?sample ?test
+       ?result ?value ?status ?date
+WHERE {
+    ?test a exora:ACPATest ;
+        obo:OBI_0000293 ?sample ;
+        obo:OBI_0000299 ?result ;
+        exora:assayDateTime ?date .
+
+    ?sample exora:sampleFromParticipant ?participant .
+
+    OPTIONAL {
+        ?result exora:numericValue ?value .
+    }
+
+    OPTIONAL {
+        ?result exora:qualitativeResultCode ?status .
+    }
+}"
+For a given result, from which sample, specimen collection and assay does it come? ;"SELECT ?result ?assay ?sample
+       ?collection ?collectionDate
+WHERE {
+    ?assay a obo:OBI_0000070 ;
+        obo:OBI_0000299 ?result ;
+        obo:OBI_0000293 ?sample .
+
+    ?sample a exora:BiologicalSample .
+
+    OPTIONAL {
+        ?collection a obo:OBI_0000659 ;
+            obo:OBI_0000299 ?sample ;
+            exora:collectionDateTime ?collectionDate .
+    }
+}"
+Which microbial taxa exceed a given relative abundance in the stool samples of participants who later progressed to RA? ;"SELECT ?participant ?sample ?taxon ?abundance
+WHERE {
+    ?sample a exora:Stool ;
+        exora:sampleFromParticipant ?participant .
+
+    ?result a exora:MicrobiomeAbundanceResult ;
+        obo:RO_0001000 ?sample ;
+        exora:hasMeasuredTaxon ?taxon ;
+        exora:numericValue ?abundance .
+
+    ?event a exora:ProgressionToRA ;
+        exora:eventAffectsParticipant ?participant .
+
+    FILTER(?abundance > 0.10)
+}"
+Which exposures (stressor, route, medium, intensity) did a participant have before symptom onset? ;"SELECT ?exposure ?stressor ?route
+       ?medium ?intensity
+       ?estimated ?period
+WHERE {
+    ?exposure exora:exposesParticipant ?participant ;
+        exora:hasExposureStressor ?stressor ;
+        exora:hasExposureRoute ?route ;
+        exora:hasExposureMedium ?medium ;
+        exora:hasExposureIntensityDatum ?intensity ;
+        exora:hasPeriod ?period .
+
+    ?intensity exora:numericValue ?intensityValue .
+
+    OPTIONAL {
+        ?intensity exora:estimatedExposureFlag ?estimated .
+    }
+
+    OPTIONAL {
+        ?history a exora:MedicalHistoryEntry ;
+            obo:IAO_0000136 ?participant ;
+            exora:onsetDate ?onsetDate .
+    }
+}"
+Which participants were exposed to silica or tobacco above a given intensity, and was the value measured or estimated? ;"SELECT ?participant ?stressor
+       ?value ?estimated
+WHERE {
+    ?exposure exora:exposesParticipant ?participant ;
+        exora:hasExposureStressor ?stressor ;
+        exora:hasExposureIntensityDatum ?intensity .
+
+    ?intensity exora:numericValue ?value ;
+        exora:estimatedExposureFlag ?estimated .
+
+    FILTER(?value > 10)
+
+    FILTER(
+        ?stressor = exora:Silica ||
+        ?stressor = exora:Tobacco
+    )
+}"
+Where did a participant live or work over a given period, and which IRIS area does it correspond to? ;"SELECT ?location ?locationType
+       ?period ?address ?iris
+WHERE {
+    ?history a exora:LocationHistoryEntry ;
+        obo:IAO_0000136 ?participant ;
+        exora:historyAtLocation ?location ;
+        exora:historyDuringPeriod ?period .
+
+    ?location exora:locationHasType ?locationType .
+
+    OPTIONAL {
+        ?location locn:address ?address .
+    }
+
+    OPTIONAL {
+        ?geometry exora:locationIRISCode ?iris .
+    }
+}"
+What dose, frequency and period are associated with a medication? ;"SELECT ?medication ?dose
+       ?frequency ?period
+WHERE {
+    ?record a exora:MedicationUseRecord ;
+        obo:IAO_0000136 ?medication ;
+        exora:medicationDoseValue ?dose ;
+        exora:medicationFrequencyText ?frequency ;
+        exora:hasPeriod ?period .
+
+    FILTER EXISTS {
+        ?record obo:IAO_0000136 ?medication .
+    }
+}"
+How do a participant's scores on a questionnaire  evolve over follow-up, and with which instrument and scoring rule version? ;"SELECT ?participant ?questionnaire
+       ?score ?value ?rule ?ruleVersion ?instrumentVersion
+WHERE {
+    ?response a exora:QuestionnaireResponse ;
+        exora:respondedBy ?participant .
+
+    ?score a obo:OBI_0000970 ;
+        exora:scoreValue ?value ;
+        exora:scoreCalculatedUsing ?rule .
+
+    ?rule exora:scoringRuleVersion ?ruleVersion .
+
+    ?assessment exora:assessesParticipant ?participant ;
+        exora:usesAssessmentInstrument ?questionnaire .
+
+    OPTIONAL {
+        ?questionnaire exora:hasScoringRule ?rule .
+    }
+
+    OPTIONAL {
+        ?questionnaire exora:instrumentVersion ?instrumentVersion .
+    }
+}"
+Which life events are associated with symptoms for a participant? ;"SELECT ?event ?eventDate ?symptomOnset
+WHERE {
+    ?event a exora:LifeEvent ;
+        exora:eventAffectsParticipant ?participant ;
+        exora:eventDate ?eventDate .
+
+    ?history a exora:MedicalHistoryEntry ;
+        obo:IAO_0000136 ?participant ;
+        exora:onsetDate ?symptomOnset .
+
+    FILTER(?eventDate < ?symptomOnset)
+}"
+Which qualitative research materials exist for a participant, and in which language? ;"SELECT ?participant ?interview
+       ?artifact ?language
+WHERE {
+    ?interview a exora:QualitativeInterview ;
+        exora:assessesParticipant ?participant ;
+        exora:interviewProducesArtifact ?artifact .
+
+    ?artifact a exora:QualitativeResearchArtifact ;
+        exora:artifactLanguageCode ?language .
+}"
+Which factors are known to increase the risk of RA, and which of them does a given participant present? ;"SELECT ?riskFactor ?exposure
+WHERE {
+    ?riskFactor a :RiskFactor .
+
+    ?exposure exora:exposesParticipant ?participant ;
+        exora:hasExposureStressor ?riskFactor .
+}"
+From which data source and source variable does a given value come? ;"SELECT ?entry ?source ?variable
+       ?dataType ?recordKey
+WHERE {
+    ?entry a exora:RecordedDataEntry ;
+        exora:recordedInSource ?source ;
+        exora:sourceRecordKey ?recordKey .
+
+    ?variable exora:variableDefinedInSource ?source ;
+        exora:sourceVariableName ?variableName .
+
+    OPTIONAL {
+        ?variable exora:sourceDataType ?dataType .
+    }
+}"
