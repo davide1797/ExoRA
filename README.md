@@ -18,21 +18,20 @@ ontologies, so that predictions remain explainable and traceable.
 
 ## Evaluation
 
-A static [evaluation](evaluation) has been assessed by evaluating the following aspects:
-- [answers](evaluations/competency_questions.csv) to the competency questions,
-- the correct information distribution measured by [OntoMetrics](https://ontometrics.informatik.uni-rostock.de/ontologymetrics/),
-- the avoidance of conceptual pitfalls measured by [OOPS](https://oops.linkeddata.es/),
-- the respect of the FAIR principles measured by [FOOPS](https://foops.linkeddata.es/FAIR_validator.html),
-- [shapes](evaluation/shapes.rdf) for information completeness,
-- the respect for other proposed [ontology evaluation features](http://simia.net/download/ontology_evaluation.pdf).
-
+A static [evaluation](https://github.com/davide1797/ExoRA/tree/main/evaluations) has been assessed by evaluating the following aspects:
+- [answers](https://github.com/davide1797/ExoRA/blob/main/evaluations/CQs.csv) to the competency questions,
+- the correct information distribution measured by [OntoMetrics](https://github.com/davide1797/ExoRA/blob/main/evaluations/ontometrics.csv),
+- the avoidance of conceptual pitfalls measured by [OOPS](https://github.com/davide1797/ExoRA/blob/main/evaluations/OOPS!.pdf),
+- the respect for the FAIR principles measured by [FOOPS](https://github.com/davide1797/ExoRA/blob/main/evaluations/FOOPS.xlsx),
+- [shapes](https://github.com/davide1797/ExoRA/blob/main/shapes/exora_shapes.ttl) for information completeness.
+- 
 ## Content
 
 The repository comprises the following resources:
 - functional requirements expressed by experts and translated into the form of [competency questions](https://github.com/davide1797/ExoRA/blob/main/evaluations/CQs.csv),
 - [schemas](ontology/schemas) of the ontology expressed with [Diagrams.net](https://www.drawio.com/),
-- [source](ontology/exora.rdf) of the ontology (available in RDF and TTL),
-- [evaluation](evaluation/) results,
+- [source](https://github.com/davide1797/ExoRA/blob/main/ontology/) of the ontology (available in RDF and TTL),
+- [evaluation](https://github.com/davide1797/ExoRA/blob/main/evaluation/) results,
 - [documentation](https://davide1797.github.io/ExoRA/) of the resource.
 
 ## Publications
@@ -41,6 +40,6 @@ for Rheumatoid Arthritis._ European Semantic Web Conference 2027 (submitted).
 
 ## Authored by:
 Nushrat Jahan nushrat.jahan@lirmm.fr  <br/>
-Davide Di Pierro davide.di-pierro@umontpellier.fr <br/>
+Davide Di Pierro davide.di-pierro@lirmm.fr <br/>
 Lylia Abrouk lylia.abrouk@lirmm.fr <br/>
 Sandra Bringay sandra.bringay@lirmm.fr 
