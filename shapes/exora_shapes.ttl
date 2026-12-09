@@ -1,1 +1,241 @@
+exoraShapes:NodeShape_ACPATest a sh:NodeShape ;
+    rdfs:label "SHACL shape for ACPA test" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:message "Check values for assay date and time according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:assayDateTime ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:ObservableEntity ;
+            sh:message "Check values for measures characteristic according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:measuresCharacteristic ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for kit name according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:kitName ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:Blood ;
+            sh:message "Check values for has specified input according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:OBI_0000293 ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:decimal ;
+            sh:message "Check values for positivity threshold according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:positivityThreshold ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:ACPATest .
 
+exoraShapes:NodeShape_AdverseEventReport a sh:NodeShape ;
+    rdfs:label "SHACL shape for Adverse event report" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Check values for event severity code according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:eventSeverityCode ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for qualitative result code according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:qualitativeResultCode ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:AdverseEvent ;
+            sh:message "Check values for documents adverse event according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:documentsAdverseEvent ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:DataSource ;
+            sh:message "Check values for recorded in source according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:recordedInSource ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:AdverseEventReport .
+
+exoraShapes:NodeShape_AlanineAminotransferaseActivityResult a sh:NodeShape ;
+    rdfs:label "SHACL shape for ALT" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Check values for source record key according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:sourceRecordKey ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:DataSource ;
+            sh:message "Check values for recorded in source according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:recordedInSource ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:Human ;
+            sh:message "Check values for is about according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:IAO_0000136 ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:decimal ;
+            sh:message "Check values for limit of detection according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:limitOfDetection ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:decimal ;
+            sh:message "Check values for numeric value according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:numericValue ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for qualitative result code according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:qualitativeResultCode ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:ParticipantRecord ;
+            sh:message "Check values for part of according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:BFO_0000050 ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:AlanineAminotransferaseActivityResult .
+
+exoraShapes:NodeShape_BiologicalTestRecord a sh:NodeShape ;
+    rdfs:label "SHACL shape for Biological test record" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:class obo:OBI_0000070 ;
+            sh:message "Check values for refers to assay according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:refersToAssay ;
+            sh:severity sh:Warning ],
+        [ sh:class skos:Concept ;
+            sh:message "Check values for records test type according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:recordsTestType ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:Human ;
+            sh:message "Check values for is about according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:IAO_0000136 ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for source record key according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:sourceRecordKey ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:date ;
+            sh:message "Check values for test record date according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:testRecordDate ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for qualitative result code according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:qualitativeResultCode ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:DataSource ;
+            sh:message "Check values for recorded in source according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:recordedInSource ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:ParticipantRecord ;
+            sh:message "Check values for part of according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:BFO_0000050 ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:boolean ;
+            sh:message "Check values for test performed according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:testPerformed ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:BiologicalTestRecord .
+
+exoraShapes:NodeShape_ClinicalFinding a sh:NodeShape ;
+    rdfs:label "SHACL shape for Clinical finding" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:class exora:AnatomicalSite ;
+            sh:message "Check values for located at anatomical site according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:locatedAtAnatomicalSite ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "Check values for finding source code according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:findingSourceCode ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:ClinicalFinding .
+
+exoraShapes:NodeShape_ExposureLocation a sh:NodeShape ;
+    rdfs:label "SHACL shape for Exposure location" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:class <http://geovocab.org/geometry#Geometry> ;
+            sh:message "Check values for has geometry according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path :hasGeometry ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:LocationType ;
+            sh:message "Check values for location has type according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:locationHasType ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:ExposureLocation .
+
+exoraShapes:NodeShape_FunctionalAssessment a sh:NodeShape ;
+    rdfs:label "SHACL shape for Functional assessment" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:message "Check values for uses assessment instrument according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( [ sh:class exora:AssessmentInstrument ;
+                        sh:nodeKind sh:IRI ] [ sh:class exora:Questionnaire ;
+                        sh:nodeKind sh:IRI ] ) ;
+            sh:path exora:usesAssessmentInstrument ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:Human ;
+            sh:message "Check values for assesses participant according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:assessesParticipant ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:ObservableEntity ;
+            sh:message "Check values for assesses characteristic according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:assessesCharacteristic ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:FunctionalAssessment .
+
+exoraShapes:NodeShape_SpecimenTransport_a87f683f a sh:NodeShape ;
+    rdfs:label "SHACL shape for Specimen transport" ;
+    sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Check values for transport temperature (°C) according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:transportTemperature ;
+            sh:severity sh:Warning ],
+        [ sh:class skos:Concept ;
+            sh:message "Check values for has conformity according to the ontology." ;
+            sh:nodeKind sh:IRI ;
+            sh:path exora:hasConformity ;
+            sh:severity sh:Warning ],
+        [ sh:class exora:BiologicalSample ;
+            sh:message "Check values for has specified input according to the ontology." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path obo:OBI_0000293 ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:decimal ;
+            sh:message "Check values for delay before processing (hours) according to the ontology." ;
+            sh:nodeKind sh:Literal ;
+            sh:path exora:delayBeforeProcessingHours ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass exora:SpecimenTransport .
