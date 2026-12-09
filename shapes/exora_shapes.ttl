@@ -58,7 +58,7 @@ exoraShapes:NodeShape_AdverseEventReport a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:targetClass exora:AdverseEventReport .
 
-exoraShapes:NodeShape_AlanineAminotransferaseActivityResult a sh:NodeShape ;
+exoraShapes:NodeShape_ActivityResult a sh:NodeShape ;
     rdfs:label "SHACL shape for ALT" ;
     sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
     sh:property [ sh:datatype xsd:string ;
@@ -213,7 +213,7 @@ exoraShapes:NodeShape_FunctionalAssessment a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:targetClass exora:FunctionalAssessment .
 
-exoraShapes:NodeShape_SpecimenTransport_a87f683f a sh:NodeShape ;
+exoraShapes:NodeShape_SpecimenTransport a sh:NodeShape ;
     rdfs:label "SHACL shape for Specimen transport" ;
     sh:message "Review violations against the EXORA ontology; only stated domain, range, and restriction axioms are encoded." ;
     sh:property [ sh:datatype xsd:decimal ;
