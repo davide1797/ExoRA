@@ -1,4 +1,4 @@
-CQ;SPARQL
+﻿CQ;SPARQL
 Which participants belong to a given risk group, and what is their current follow-up status? ;"SELECT ?participant ?group ?status
 WHERE {
     ?participant a exora:Human ;
@@ -241,6 +241,28 @@ WHERE {
 
     ?exposure exora:exposesParticipant ?participant ;
         exora:hasExposureStressor ?riskFactor .
+}"
+At inclusion, how do biomarkers, exposures and psychological scores differ between participants who progressed and those who did not?;"PREFIX exora: <https://w3id.org/exora/>
+PREFIX time: <http://www.w3.org/2006/time#/> 
+PREFIX obo: <http://purl.obolibrary.org/obo/> 
+PREFIX prov: <http://www.w3.org/ns/prov#/> 
+
+
+SELECT ?participant ?stressor ?instrument ?score
+WHERE {
+?prog a exora:ProgressionToRA ;
+exora:eventAffectsParticipant ?participant ;
+exora:eventDate ?dProg .
+?expo exora:exposesParticipant ?participant ;
+exora:hasExposureStressor ?stressor ;
+exora:hasPeriod/time:hasBeginning
+/time:inXSDDateTimeStamp ?dExpo .
+?s exora:scoreValue ?score ;
+obo:IAO_0000136 ?participant ;
+prov:wasGeneratedBy ?assessment .
+?assessment exora:usesAssessmentInstrument ?instrument ;
+exora:scheduledDate ?dScore .
+FILTER (STR(?dExpo) < STR(?dProg) && STR(?dScore) < STR(?dProg))
 }"
 From which data source and source variable does a given value come? ;"SELECT ?entry ?source ?variable
        ?dataType ?recordKey
