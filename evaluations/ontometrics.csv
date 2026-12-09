@@ -1,0 +1,20 @@
+Metric,Value
+Axioms,2919
+Logical axioms count,705
+Class count,205
+Object property count,126
+Data property count,75
+SubClassOf axioms count,281
+SubObjectPropertyOf axioms count,5
+Inverse object properties axioms count,56
+Object property domain axioms count,106
+Object property range axioms count,106
+Data property domain axioms count,72
+Data property range axioms count,74
+Annotation assertion axioms count,1721
+Attribute richness:,0.37
+Inheritance richness:,0.99
+Relationship richness:,0.38
+Axiom/class ratio:,8.78
+Inverse relations ratio:,0.89
+Class/relation ratio:,1.63
