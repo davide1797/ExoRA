@@ -36,7 +36,7 @@ The repository comprises the following resources:
 - [documentation](https://davide1797.github.io/ExoRA/) of the resource.
 
 ## Publications
-- Nushrat Jahan, Davide Di Pierro, Lylia Abrouk, Sandra Bringay, Zubeyir Salis, Claire Daien: _ExoRA: A Person-Centred Exposome Ontology
+- Nushrat Jahan, Davide Di Pierro, Lylia Abrouk, Sandra Bringay, Zubeyir Salis, Claire Daien: _ExoRA: A Human-Centred Exposome Ontology
 for Rheumatoid Arthritis._ European Semantic Web Conference 2027 (submitted).
 
 ## Authored by:
