@@ -33,7 +33,7 @@ The repository comprises the following resources:
 - [schemas](https://github.com/davide1797/ExoRA/blob/main/schemas/) of the ontology expressed with [Diagrams.net](https://www.drawio.com/),
 - [source](https://github.com/davide1797/ExoRA/blob/main/ontology/) of the ontology (available in RDF and TTL),
 - [evaluation](https://github.com/davide1797/ExoRA/blob/main/evaluations/) results,
-- [documentation](https://davide1797.github.io/ExoRA/) of the resource.
+- [documentation](https://github.com/davide1797/ExoRA/blob/main/index.html) of the resource.
 
 ## Publications
 - Nushrat Jahan, Davide Di Pierro, Lylia Abrouk, Sandra Bringay, Zubeyir Salis, Claire Daien: _ExoRA: A Human-Centred Exposome Ontology
