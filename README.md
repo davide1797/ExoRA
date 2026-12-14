@@ -2,7 +2,7 @@
 
 | Prefix | IRI |
 |----------|----------|
-| exora: | https://w3id.org/Exora (in progress) |
+| exora: | https://w3id.org/Exora (to appear) |
 
 ## Scope 
 <p style="text-align: justify;">
