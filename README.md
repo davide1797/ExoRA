@@ -2,7 +2,7 @@
 
 | Prefix | IRI |
 |----------|----------|
-| exora: | https://w3id.org/Exora  |
+| exora: | https://w3id.org/Exora (in progress) |
 
 ## Scope 
 <p style="text-align: justify;">
@@ -13,7 +13,7 @@ ontologies, so that predictions remain explainable and traceable.
 </p>
 
 <p align="center">
-  <img src="ontology/schemas/schema.png" width="1000">
+  <img src="ontology/schema.png" width="1000">
 </p>
 
 ## Evaluation
@@ -21,8 +21,8 @@ ontologies, so that predictions remain explainable and traceable.
 A static [evaluation](https://github.com/davide1797/ExoRA/tree/main/evaluations) has been assessed by evaluating the following aspects:
 - [answers](https://github.com/davide1797/ExoRA/blob/main/evaluations/CQs.csv) to the competency questions,
 - the correct information distribution measured by [OntoMetrics](https://github.com/davide1797/ExoRA/blob/main/evaluations/ontometrics.csv),
-- the avoidance of conceptual pitfalls measured by [OOPS](https://github.com/davide1797/ExoRA/blob/main/evaluations/OOPS!.pdf),
-- the respect for the FAIR principles measured by [FOOPS](https://github.com/davide1797/ExoRA/blob/main/evaluations/FOOPS.xlsx),
+- the avoidance of conceptual pitfalls measured by [OOPS!](https://github.com/davide1797/ExoRA/blob/main/evaluations/OOPS!.pdf),
+- the respect for the FAIR principles measured by [FOOPS!](https://github.com/davide1797/ExoRA/blob/main/evaluations/FOOPS.xlsx),
 - [shapes](https://github.com/davide1797/ExoRA/blob/main/shapes/exora_shapes.ttl) for information completeness.
 
 
@@ -30,7 +30,6 @@ A static [evaluation](https://github.com/davide1797/ExoRA/tree/main/evaluations)
 
 The repository comprises the following resources:
 - functional requirements expressed by experts and translated into the form of [competency questions](https://github.com/davide1797/ExoRA/blob/main/evaluations/CQs.csv),
-- [schemas](https://github.com/davide1797/ExoRA/blob/main/schemas/) of the ontology expressed with [Diagrams.net](https://www.drawio.com/),
 - [source](https://github.com/davide1797/ExoRA/blob/main/ontology/) of the ontology (available in RDF and TTL),
 - [evaluation](https://github.com/davide1797/ExoRA/blob/main/evaluations/) results,
 - [documentation](https://github.com/davide1797/ExoRA/blob/main/index.html) of the resource.
