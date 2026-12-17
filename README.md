@@ -13,7 +13,7 @@ ontologies, so that predictions remain explainable and traceable.
 </p>
 
 <p align="center">
-  <img src="ontology/schema.png" width="1000">
+  <img src="ontology/overview.png" width="1000">
 </p>
 
 ## Evaluation
